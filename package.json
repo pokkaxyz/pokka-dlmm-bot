@@ -1,0 +1,17 @@
+{
+  "name": "pokka-dlmm-bot",
+  "version": "1.0.0",
+  "description": "Auto liquidity provision bot for Meteora DLMM pools on Solana",
+  "main": "dlmm_bot.py",
+  "scripts": {
+    "deploy": "python3 dlmm_bot.py deploy",
+    "status": "python3 dlmm_bot.py status",
+    "claim": "python3 dlmm_bot.py claim-fees"
+  },
+  "dependencies": {
+    "@meteora-ag/dlmm": "^4.0.0",
+    "@solana/web3.js": "^1.95.0",
+    "bn.js": "^5.2.0"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+
+# State
+state.json
+rebalance_state.json
+position.json
+
+# Env
+.env
+
+# Node
+node_modules/
+
+# Wallet (DON'T COMMIT YOUR KEY!)
+wallet.json
+*.json
+!package.json
+!package-lock.json
