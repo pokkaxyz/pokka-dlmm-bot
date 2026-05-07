@@ -16,11 +16,12 @@ The bot checks your wallet, does a single swap if unbalanced, and deploys a ±1.
 | Feature | Description |
 |---------|-------------|
 | **Smart Funding** | Fund with SOL, USDC, or both — bot figures out the single swap needed |
-| **No Double Swap** | Never swaps twice. If you have enough of both tokens, no swap at all |
-| **Preemptive Rebalance** | Redeploys when price is within 5 bins of range edge — never miss fees |
+| **No Double Swap** | Never swaps twice. If you have both tokens, no swap at all |
+| **Preemptive Rebalance** | Redeploys when price is within 5 bins of range edge |
 | **Multi-Position** | Tracks multiple positions simultaneously |
 | **Daily Fee Claim** | Auto-claims fees daily at 00:00 UTC |
-| **Telegram Alerts** | Optional notifications for deploy/rebalance events |
+| **Portfolio Reports** | Configurable interval (default: 1h), Telegram + webhook support |
+| **Set & Forget** | One-time setup, then `python3 dlmm_bot.py monitor` |
 
 ---
 
@@ -67,6 +68,31 @@ This is smarter than waiting to go out of range — you never stop earning fees.
 ### 5. Daily Fee Claim
 
 Every day at **00:00 UTC**, the bot checks accumulated fees and claims them by cycling positions.
+
+### 6. Reporting
+
+The bot sends portfolio reports automatically:
+
+| Event | When | Example |
+|-------|------|---------|
+| **Scheduled** | Every N hours (default: 1) | 📊 DLMM Portfolio |
+| **Deploy** | Right after first deploy | ✅ DLMM Portfolio — Deployed |
+| **Rebalance** | Right after rebalance completes | 🔄 DLMM Portfolio — Rebalanced |
+| **Fee Claim** | Right after daily claim | 💰 DLMM Portfolio — Fees Claimed |
+
+**Delivery options** (configure in `.env`):
+
+| Method | Env Var | Example |
+|--------|---------|---------|
+| Telegram | `TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID` | Free, set up in minutes |
+| Webhook | `REPORT_WEBHOOK_URL` | Send to Slack, Discord, WhatsApp API, or any HTTP endpoint |
+| Both | Set both above | Report goes to both destinations |
+
+Set `REPORT_INTERVAL_HOURS=0` to disable periodic reports (you'll still get deploy/rebalance/claim alerts).
+
+### 7. Set & Forget
+
+Once deployed, run `python3 dlmm_bot.py monitor` — it checks every hour, rebalances as needed, claims daily, and reports on your schedule. No manual intervention required.
 
 ---
 
